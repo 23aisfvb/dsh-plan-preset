@@ -1,0 +1,30 @@
+{
+  "name": "dsh-plan-preset",
+  "version": "1.0.0",
+  "description": "Plan 模式心智映射:read-only 权限显示为 \"Plan\",审批策略 never(拒绝即最终,不准申请权限),文件只读 + 网络搜索可用。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "plan-mode",
+    "permission"
+  ],
+  "license": "MIT"
+}

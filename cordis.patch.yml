@@ -1,0 +1,28 @@
+# dsh-plan-preset — 把 read-only 权限预设显示为 "Plan",并禁止申请权限升级。
+#
+# 目标:dsh-base 组合里的 `permission` 行(@deepseek-ai/dsh-permission-presets)。
+# Cordis patch 覆盖整行 config,必须重述全部字段(三个预设缺一不可)。
+#
+# Plan 模式最终定义:
+#   - sandbox: read-only  → 文件只读(读取全盘放行,仅拒绝写/删/改)
+#   - approval: never     → 不准申请权限:任何审批自动拒绝(denial is final,
+#                           无法用 sandbox_permissions 升级重试)
+#   - name: Plan          → 访问模式控件显示 "Plan"(非 kebab 名原样显示,
+#                           图标仍按 value=read-only 匹配,保留盾牌)
+#   - 网络搜索(web_search)与沙箱解耦,天然可用,不受本配置影响。
+#
+# 注意:workspace-write / danger-full-access 保持与 dsh-base 完全一致的原始配置;
+# 若未来 dsh 升级调整此行的默认预设,需同步核对本文件。
+- id: permission
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: never
+        name: Plan
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
